@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090207">
+<title>For You ♡</title>
+<meta name="description" content="A little surprise, from my heart to yours.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="For You ♡">
+<meta property="og:description" content="A little surprise, from my heart to yours.">
+<!-- v2: WhatsApp önizlemesi için görsel. Site adresin değişirse bu adresi de güncelle (mutlak URL olmalı). -->
+<meta property="og:image" content="https://for-you-neon-heart-57tjg2.buoyantwalrus2.chatgpt.site/media/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23ff839e'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--rose:#ff839e;--muted:#c997a5}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:#080307;color:#fce7eb;font-family:system-ui,-apple-system,sans-serif}
+body{overflow:hidden;min-height:100dvh}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100dvh;padding:clamp(24px,5vh,60px) 20px max(25px,env(safe-area-inset-bottom));text-align:center}
+header{max-width:90vw}
+header p{margin:0;color:#e9b4c0;font:500 10px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.31em;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4.5vw,54px);letter-spacing:-.035em;margin:13px 0 0;text-shadow:0 0 32px #fa376f70}
+footer{width:min(100%,520px);display:grid;justify-items:center;gap:17px}
+#dedication{font-family:Georgia,serif;color:#f9ced9;font-size:clamp(15px,2.6vw,23px);line-height:1.4;margin:0;max-width:440px;text-shadow:0 2px 15px #090307;overflow-wrap:anywhere}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{appearance:none;border:1px solid #fa88aa36;border-radius:999px;background:#1c0b14c9;color:#f5c1ce;padding:11px 18px;font:500 12px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(12px);transition:background .2s,border .2s,transform .2s}
+button:hover{border-color:#ff7293;background:#431326;transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+button.primary,a.btn{background:#f09ab0;color:#240712;border-color:#f09ab0;font-weight:650}
+a.btn{display:inline-block;text-decoration:none;border:1px solid #f09ab0;border-radius:999px;padding:11px 18px;font:650 12px system-ui,sans-serif}
+a.btn:hover{background:#ffb3c5}
+/* v2: müzik ipucu */
+#soundhint{position:fixed;left:50%;top:calc(clamp(24px,5vh,60px) + 96px);transform:translateX(-50%);z-index:3;padding:9px 16px;border-radius:999px;background:#1c0b14e6;border:1px solid #fa88aa55;color:#ffd3de;font:500 12px system-ui,sans-serif;white-space:nowrap;animation:hint 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes hint{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#soundhint{animation:none}}
+dialog{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px;border:1px solid #9e455b;border-radius:22px;background:#190b13;color:#ffe4ed;box-shadow:0 15px 90px #000a}
+dialog::backdrop{background:#030105d9;backdrop-filter:blur(7px)}
+dialog h2{font:400 28px Georgia,serif;margin:0 0 7px}
+dialog p{font-size:13px;line-height:1.45;color:#d6a9b5;margin:0 0 20px}
+label{display:block;font-size:12px;color:#f5c1ce;text-align:left;margin:18px 0 7px}
+input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #71334a;border-radius:9px;background:#10050c;color:#ffe5ee;resize:vertical}
+#previewlink{color:#f5c1ce;font-size:14px;align-self:center;text-underline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-height:520px){main{padding:12px 16px}header p{font-size:8px}h1{font-size:26px;margin:3px 0 0}footer{gap:7px}#dedication{font-size:14px}.controls button{padding:7px 12px}#soundhint{top:64px}}
+</style>
+</head>
+<body>
+<canvas id="art" role="img" aria-label="A glowing heart made of animated letters with a romantic message"></canvas>
+<main>
+<header><p>From my heart to yours</p><h1>For You.</h1></header>
+<footer>
+<p id="dedication"></p>
+<div class="controls">
+<button id="replay" type="button" title="Replay animation">↻ &nbsp; Replay</button>
+<button id="pause" type="button" title="Pause animation" aria-pressed="false">Ⅱ &nbsp; Pause</button>
+<button id="sound" type="button" title="Turn sound off" aria-pressed="true">♪ &nbsp; Sound on</button>
+<button id="edit" type="button" title="Kişiselleştir">♡ &nbsp; Kişiselleştir</button>
+</div>
+</footer>
+</main>
+<div id="soundhint" hidden role="status">♪ &nbsp;Tap anywhere to start the music</div>
+<dialog id="editor">
+<form id="form">
+<h2>Make it yours.</h2>
+<p>Sevgiline özel ismi ve mesajı yaz. Oluşturduğun bağlantıyı WhatsApp üzerinden gönder. Mesaj ve isim yalnızca oluşturulan bağlantıya eklenir.</p>
+<label for="name">Name / İsim (isteğe bağlı)</label>
+<input id="name" maxlength="24" placeholder="Örn. Emma" autocomplete="off">
+<label for="message">Message / Mesajın (onun okuyacağı dilde yaz)</label>
+<textarea id="message" maxlength="160" rows="3" placeholder="Even in the dark, you are my favorite light."></textarea>
+<div class="actions">
+<button class="primary" type="submit">Link oluştur</button>
+<button type="button" id="close">Kapat</button>
+</div>
+<div id="sharebox" hidden>
+<label for="sharelink">Göndereceğin bağlantı</label>
+<input id="sharelink" readonly>
+<div class="actions">
+<a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp'ta gönder</a>
+<button class="primary" id="copylink" type="button">Linki kopyala</button>
+<a id="previewlink" target="_blank" rel="noopener">Önizle</a>
+</div>
+<p id="copystatus" aria-live="polite" style="margin-top:12px"></p>
+</div>
+</form>
+</dialog>
+<script type="application/json" id="settings">{"name":"","message":"Even in the dark, you are my favorite light.","custom":false}</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const DEFAULT_MSG='Even in the dark, you are my favorite light.';
+const c=$('art'),ctx=c.getContext('2d');
+let settings;
+try{settings=JSON.parse($('settings').textContent)}catch{settings={name:'',message:DEFAULT_MSG,custom:false}}
+function display(){
+ $('dedication').textContent=settings.message||DEFAULT_MSG;
+ document.title=settings.name?('For '+settings.name+' ♡'):'For You ♡';
+}
+const urlSettings=new URLSearchParams(location.hash.slice(1));
+if(urlSettings.get('gift')==='1'){
+ settings={name:(urlSettings.get('name')||'').slice(0,24),message:(urlSettings.get('message')||settings.message).slice(0,160),custom:true};
+}
+display();
+if(settings.custom){$('edit').hidden=true;}
+let W,H,dpr,cx,cy,R,step,points=[],drops=[],stars=[],start=performance.now(),pausedAt=0,paused=false,dirty=true;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const glyphs='01+.:*<>/|♥ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function glyph(n){return glyphs[Math.floor(n)%glyphs.length]}
+function sizeCanvas(){
+ W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
+ c.width=Math.ceil(W*dpr);c.height=Math.ceil(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ cx=W/2;cy=H*.48;
+}
+function rebuild(){
+ sizeCanvas();
+ R=Math.min(W*.34,H*.255,290);step=Math.max(6,Math.min(9.5,R/26));points=[];
+ for(let y=-1.43*R;y<1.45*R;y+=step){for(let x=-1.5*R;x<1.5*R;x+=step){
+   let xx=x/R*1.1, yy=-y/R*1.1;
+   let f=Math.pow(xx*xx+yy*yy-1,3)-xx*xx*yy*yy*yy;
+   if(f<=0){let edge=1-Math.min(1,Math.abs(f)*2.5);points.push({x,y,edge,seed:Math.random(),ch:Math.floor(Math.random()*glyphs.length),sx:rand(-W*.65,W*.65),sy:rand(-H*.5,H*.5)})}
+ }}
+ drops=Array.from({length:Math.ceil(W/(step*3.5))},(_,i)=>({x:i*step*3.5+rand(-4,4),y:rand(-H,H),speed:rand(20,70),len:Math.floor(rand(5,17)),seed:rand(0,100)}));
+ stars=Array.from({length:Math.min(180,Math.floor(W*H/6000))},()=>({x:rand(0,W),y:rand(0,H),a:rand(.1,.5),s:rand(.4,1.6),p:rand(0,7)}));
+ dirty=true;
+}
+// v2: mobilde adres çubuğu açılıp kapanınca (sadece yükseklik biraz değişir) kalp yeniden dağılmasın.
+let resizeTimer;
+addEventListener('resize',()=>{
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{
+   if(points.length&&innerWidth===W&&Math.abs(innerHeight-H)<170){sizeCanvas();dirty=true;}
+   else rebuild();
+ },120);
+});
+rebuild();
+function clamp(x){return Math.max(0,Math.min(1,x))}
+function smooth(x){x=clamp(x);return x*x*(3-2*x)}
+function draw(now){
+ requestAnimationFrame(draw);
+ // v2: duraklatılmışken (ve ekranda değişiklik yokken) boşuna çizme, pil tasarrufu.
+ if(paused&&!dirty)return;
+ dirty=false;
+ if(paused)now=pausedAt;
+ // v2: Replay/Link oluştur sonrası zaman bir an negatife düşüp hata veriyordu (v1'deki hata).
+ const time=reduce?7:Math.max(0,(now-start)/1000);
+ const loop=time%14;
+ const build=smooth(loop/2.6);
+ const pulse=reduce?1:1+0.026*Math.sin(time*3.1)+0.008*Math.sin(time*6.2);
+ const phase=Math.floor(loop/4.7);
+ const texts=settings.name.trim()?['I LOVE YOU',settings.name.trim(),'ALWAYS ♡']:['I LOVE YOU','MY LOVE','ALWAYS ♡'];
+ const current=texts[Math.min(phase,2)];
+ const phaseTime=loop-phase*4.7;
+ const show=reduce?1:smooth((phaseTime-(phase===0?2:0.25))/.85)*smooth((4.7-phaseTime)/.75);
+ ctx.fillStyle='#080307';ctx.fillRect(0,0,W,H);
+ const halo=ctx.createRadialGradient(cx,cy,0,cx,cy,R*2);
+ halo.addColorStop(0,'#59102580');halo.addColorStop(.54,'#260b1a65');halo.addColorStop(1,'#08030700');
+ ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+ ctx.font=Math.floor(step)+ 'px ui-monospace,Consolas,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const d of drops){
+   let head=((d.y+time*d.speed)%(H+step*d.len*3)+H+step*d.len*3)%(H+step*d.len*3);
+   for(let j=0;j<d.len;j++){
+     const y=head-j*step*1.65;
+     let a=(1-j/d.len)*.22;
+     if(y<-10||y>H+10)continue;
+     ctx.fillStyle='rgba(235,61,102,'+a+')';ctx.fillText(glyph(d.seed+j*7+Math.floor(time*3)),d.x,y);
+   }
+ }
+ for(const s of stars){ctx.fillStyle='rgba(255,140,168,'+(s.a*(.55+.45*Math.sin(time*1.8+s.p)))+')';ctx.fillRect(s.x,s.y,s.s,s.s)}
+ const beat=(1+Math.sin(time*3.1))/2;
+ ctx.save();ctx.translate(cx,cy);ctx.scale(pulse,pulse);
+ ctx.font='600 '+Math.max(6,Math.floor(step*.99))+'px ui-monospace,Consolas,monospace';
+ for(const p of points){
+   let t=smooth((build-p.seed*.42)/.58);
+   let x=p.x*t+p.sx*(1-t),y=p.y*t+p.sy*(1-t);
+   let shimmer=(1+Math.sin(time*4.5+p.y*.045+p.x*.025+p.seed*3))/2;
+   let light=clamp(.35+p.edge*.4+shimmer*.22+beat*.1);
+   let centerMask=show*.53*clamp(1-Math.abs(p.y)/(R*.35));
+   const alpha=(.42+light*.55)*(1-centerMask)*(0.18+.82*t);
+   ctx.fillStyle='rgba('+Math.floor(185+light*70)+','+Math.floor(30+light*109)+','+Math.floor(65+light*110)+','+alpha+')';
+   ctx.fillText(glyph(p.ch+(Math.sin(time*.9+p.seed*99)>.85?Math.floor(time*5):0)),x,y);
+ }
+ ctx.restore();
+ // Message stays sharp and readable over the animated typography.
+ if(show>.001){
+   ctx.save();ctx.globalAlpha=show;
+   let size=Math.min(R*.24,38);ctx.font='bold '+size+'px ui-monospace,Consolas,monospace';
+   while(ctx.measureText(current.toUpperCase()).width>R*1.72&&size>9){size-=1;ctx.font='bold '+size+'px ui-monospace,Consolas,monospace'}
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.shadowColor='#ff3a76';ctx.shadowBlur=18;
+   ctx.fillStyle='#fff0f3';ctx.fillText(current.toUpperCase(),cx,cy-R*.04);
+   ctx.shadowBlur=5;ctx.strokeStyle='#ffe7f0';ctx.lineWidth=.35;ctx.strokeText(current.toUpperCase(),cx,cy-R*.04);
+   ctx.restore();
+ }
+}
+requestAnimationFrame(draw);
+
+// ---- Kontroller ----
+$('replay').onclick=()=>{start=performance.now();if(paused)pausedAt=start;dirty=true};
+$('pause').onclick=()=>{
+ paused=!paused;
+ if(paused){pausedAt=performance.now();$('pause').innerHTML='▶ &nbsp; Play';$('pause').title='Play animation'}
+ else{start+=performance.now()-pausedAt;$('pause').innerHTML='Ⅱ &nbsp; Pause';$('pause').title='Pause animation'}
+ $('pause').setAttribute('aria-pressed',String(paused));
+};
+$('edit').onclick=()=>{$('name').value=settings.name;$('message').value=settings.message===DEFAULT_MSG?'':settings.message;$('sharebox').hidden=true;$('copystatus').textContent='';$('editor').showModal()};
+$('close').onclick=()=>$('editor').close();
+function edits(custom=false){return {name:$('name').value.trim(),message:$('message').value.trim()||DEFAULT_MSG,custom}}
+$('form').onsubmit=e=>{
+ e.preventDefault();settings=edits();display();start=performance.now();if(paused)pausedAt=start;dirty=true;
+ const target=new URL(location.href);
+ target.hash=new URLSearchParams({gift:'1',name:settings.name,message:settings.message}).toString();
+ const link=target.href;
+ $('sharelink').value=link;$('previewlink').href=link;
+ // v2: doğrudan WhatsApp'ta gönder
+ $('wa').href='https://wa.me/?text='+encodeURIComponent('For you ♡\n'+link);
+ $('sharebox').hidden=false;
+ $('copystatus').textContent='Bağlantın hazır. WhatsApp butonuna basabilir ya da kopyalayıp yapıştırabilirsin.';
+};
+$('copylink').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('sharelink').value);$('copystatus').textContent='Bağlantı kopyalandı! WhatsApp’ta yapıştırabilirsin.'}
+ catch{$('sharelink').focus();$('sharelink').select();$('copystatus').textContent='Bağlantıyı seçip kopyala, ardından WhatsApp’ta yapıştır.'}
+};
+
+// ---- Müzik (v2: ayrı ses butonu + "dokun" ipucu) ----
+const music=new Audio('media/love-me-intro.mp3');
+music.loop=true;music.preload='auto';
+const soundBtn=$('sound'),hint=$('soundhint');
+let wantsSound=true,blocked=false;
+function syncUI(){
+ if(!music.paused)blocked=false;
+ hint.hidden=!(wantsSound&&music.paused&&blocked);
+ soundBtn.innerHTML=wantsSound?'♪ &nbsp; Sound on':'♪ &nbsp; Sound off';
+ soundBtn.title=wantsSound?'Turn sound off':'Turn sound on';
+ soundBtn.setAttribute('aria-pressed',String(wantsSound));
+}
+function attempt(){
+ if(!wantsSound||!music.paused){syncUI();return}
+ try{const p=music.play();if(p&&p.then)p.then(syncUI).catch(()=>{blocked=true;syncUI()});else syncUI()}catch{blocked=true;syncUI()}
+}
+music.addEventListener('playing',syncUI);
+music.addEventListener('pause',syncUI);
+// Otomatik oynatma engellenirse ilk dokunuş/tuş sesi başlatır.
+const onGesture=e=>{
+ if(e.target&&e.target.closest&&e.target.closest('#sound'))return;
+ attempt();
+};
+document.addEventListener('pointerup',onGesture,true);
+document.addEventListener('keydown',onGesture,true);
+soundBtn.addEventListener('click',()=>{
+ wantsSound=!wantsSound;
+ if(wantsSound)attempt();else{music.pause()}
+ syncUI();
+});
+$('replay').addEventListener('click',()=>{
+ try{music.currentTime=0}catch{}
+ attempt();
+});
+attempt();
+syncUI();
+})();
+</script>
+</body>
+</html>

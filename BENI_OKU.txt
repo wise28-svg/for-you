@@ -1,0 +1,35 @@
+FOR YOU — NEON HEART  (v2)
+
+NASIL AÇILIR?
+1. ZIP dosyasını bir klasöre çıkart.
+2. Visual Studio Code'u aç.
+3. File > Open Folder ile Neon_Kalp_v2 klasörünü seç.
+4. index.html dosyasını açarak HTML, CSS ve JavaScript kodlarını düzenle.
+5. Tarayıcıda açmak için index.html üzerine çift tıkla.
+
+DOSYALAR
+index.html: Tasarım, kalp animasyonu, kişiselleştirme, paylaşım ve ses kodu.
+media/love-me-intro.mp3: Arka plandaki müzik.
+media/preview.png: WhatsApp link önizleme görseli (1200x630).
+
+V2'DE NE DEĞİŞTİ?
+- Düzeltme: "Link oluştur" ve "Replay" sonrası oluşan gizli hata giderildi
+  (animasyon saati negatife düşüp konsola hata veriyordu, v1'de de vardı).
+- Ayrı "Sound on/off" butonu. "Pause" artık sadece animasyonu durdurur.
+- Telefonda müzik otomatik başlamazsa "Tap anywhere to start the music" ipucu çıkar.
+- WhatsApp'ta gönder butonu (wa.me) + link kopyalama.
+- Link önizleme görseli (og:image) ve favicon eklendi.
+- Mobilde adres çubuğu açılıp kapanınca kalp artık yeniden dağılmıyor.
+- Animasyon duraklatılınca çizim durur (pil tasarrufu).
+- Paylaşılan linkte sekme başlığı "For <isim> ♡" olur.
+- Erişilebilirlik: Pause/Sound butonlarında aria-pressed.
+- Mesaj kutusuna placeholder, mesaj kutusu varsayılan mesajla dolu gelmez.
+
+ÖNEMLİ — YAYINLARKEN
+1. index.html içindeki og:image satırındaki adres, sitenin gerçek adresi olmalı
+   (mutlak URL). Site adresin değişirse o satırı güncelle.
+   WhatsApp önizlemeyi önbelleğe alır; değişiklik hemen görünmeyebilir.
+2. index.html ve media klasörünü birlikte yayımla.
+3. Müzik telif hakkıyla korunuyor olabilir. Herkese açık yayında kullanım
+   izni gerekir; telifsiz bir parçayla değiştirmek en güvenlisidir
+   (media/love-me-intro.mp3 dosyasının yerine aynı isimle koyabilirsin).
